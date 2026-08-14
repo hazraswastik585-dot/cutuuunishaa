@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JOKE TIME WITH SWASTIKKK 💗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;500;700&family=Quicksand:wght@300;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #ffdae9;
+            --hot-pink: #ff69b4;
+            --blush-pink: #ffb6c1;
+            --dark-pink: #701c3d;
+            --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            --glass: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--dark-pink);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Background Elements --- */
+        .bg-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating {
+            position: absolute;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* --- UI Layers --- */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Components --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 25px;
+            border: 2px solid white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--hot-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--hot-pink);
+            font-size: 0.9rem;
+        }
+
+        .classified {
+            font-family: 'Space Mono', monospace;
+            background: #000;
+            color: #0f0;
+            padding: 5px 10px;
+            display: inline-block;
+            font-size: 0.8rem;
+            margin: 10px 0;
+            transform: rotate(-1deg);
+        }
+
+        .micro-text {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* --- Joke Styling --- */
+        .joke-header {
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--hot-pink);
+        }
+
+        .hi-twin {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        .answer-area {
+            margin-top: 20px;
+            display: none;
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .reaction-text {
+            font-weight: 900;
+            color: var(--hot-pink);
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        /* --- Notifications --- */
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .notif {
+            background: white;
+            color: var(--dark-pink);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--hot-pink);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: slideInRight 0.5s forwards, fadeOut 0.5s 2.5s forwards;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .progress {
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .moon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1000;
+            user-select: none;
+        }
+
+        /* --- Loading Bar --- */
+        .loading-box {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--hot-pink);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-decorations" id="bg-decorations"></div>
+    <div class="moon" id="moon">🌙</div>
+
+    <div id="notification-container"></div>
+
+    <div class="container">
+
+        <!-- SCREEN 1: ACCESS -->
+        <div id="screen-access" class="screen active">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0;">HEYYYY TWINNNN 💗</h1>
+            <p>Howw aree youuu?</p>
+            <p style="font-weight: bold;">Alwayss bee upppp 😭</p>
+            <p class="micro-text">Yes, this entire website exists for absolutely no reasonable reason.</p>
+            
+            <div class="glass-card" style="margin-top: 30px;">
+                <p style="margin:0; font-size: 0.8rem;">SUBJECT:</p>
+                <h2 style="margin: 5px 0;">JOKE TIME WITH SWASTIKKK 🎀</h2>
+                <div class="classified">ACCESS: ONLY FOR NISHA JI</div>
+            </div>
+
+            <button class="btn" onclick="goToScreen('screen-loading')">ENTER THE NONSENSE →</button>
+            <p class="micro-text">you have been warned.</p>
+        </div>
+
+        <!-- SCREEN 2: FAKE LOADING -->
+        <div id="screen-loading" class="screen">
+            <div class="glass-card">
+                <h3>RECIPIENT: NISHA JI</h3>
+                <p class="micro-text">STATUS: ONLY AVAILABLE FOR THIS TWIN 🎀</p>
+                <p id="loading-text">Checking if Nisha is allowed into the laboratory...</p>
+                <div class="loading-box"><div class="loading-bar" id="load-progress"></div></div>
+                <h2 id="load-percent">0%</h2>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: PERSONAL INTRO -->
+        <div id="screen-intro" class="screen">
+            <div class="glass-card">
+                <h2 class="hi-twin">HELLO TWINNN 💗</h2>
+                <p>Howw aree youuu??<br>I hope you're doing gooddd 😭</p>
+                <p style="font-size: 0.9rem;">Always be uppp, because apparently I have decided that giving unsolicited emotional support is now one of my hobbies.</p>
+                <hr style="border: 0; border-top: 1px solid white; margin: 20px 0;">
+                <p>Anyway...</p>
+                <h1 style="margin: 10px 0;">I made you something.</h1>
+                <p class="micro-text">Unfortunately. 😭</p>
+                <div style="text-align: left; margin: 20px auto; width: fit-content; font-size: 0.9rem;">
+                    <div>🧪 15 scientifically questionable jokes.</div>
+                    <div>📚 0 academic value.</div>
+                    <div>😏 Questionable flirting.</div>
+                    <div>🤡 Unnecessary dedication.</div>
+                </div>
+                <p>Proceed?</p>
+                <button class="btn" onclick="goToScreen('screen-joke')">obviously 🙄</button>
+            </div>
+            <p class="micro-text">peer reviewed by nobody</p>
+        </div>
+
+        <!-- SCREEN 4: THE JOKE SYSTEM -->
+        <div id="screen-joke" class="screen">
+            <div class="progress" id="joke-progress">SWASTIK'S SCIENTIFIC NONSENSE 01 / 15</div>
+            
+            <div class="glass-card" id="joke-card">
+                <div class="joke-header">JOKE <span id="joke-num">01</span> / 15</div>
+                <h2 class="hi-twin">Hi twin 💗</h2>
+                <p id="joke-question" style="font-size: 1.2rem; font-weight: 500;"></p>
+                
+                <p style="margin-top: 20px; font-style: italic; font-size: 0.9rem;">what do you think? 👀</p>
+                <button class="btn" id="reveal-btn" onclick="revealAnswer()">REVEAL ANSWER</button>
+
+                <div id="answer-area" class="answer-area">
+                    <div class="classified" style="background: var(--hot-pink); color: white;">THE ANSWER:</div>
+                    <p id="joke-answer" style="font-weight: bold; font-size: 1.1rem; margin: 10px 0;"></p>
+                    <div class="reaction-text">HAHAHAHAHAHAHAHA 😭</div>
+                    <hr style="border: 0; border-top: 1px solid white;">
+                    <p id="joke-final" style="font-style: italic; color: var(--dark-pink);"></p>
+                </div>
+            </div>
+
+            <div id="joke-controls" style="display: none; gap: 10px; flex-direction: column;">
+                <p class="micro-text">okay that was terrible 😭</p>
+                <button class="btn" onclick="nextJoke()">NEXT JOKE →</button>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="prevJoke()">← BACK</button>
+                    <button class="btn btn-secondary" onclick="surpriseMe()">SURPRISE ME 🎲</button>
+                </div>
+            </div>
+            <p class="micro-text" id="joke-footer-sarcasm">chemistry department is concerned</p>
+        </div>
+
+        <!-- SCREEN 5: SUPPORT CARD -->
+        <div id="screen-support" class="screen">
+            <div class="glass-card" style="border: 3px solid var(--hot-pink);">
+                <h2 style="color: white; background: var(--hot-pink); display: inline-block; padding: 5px 15px; border-radius: 5px;">BREAKING NEWS 🚨</h2>
+                <p style="font-weight: bold; margin-top: 15px;">Nisha ji has been officially classified as:<br><span style="font-size: 1.5rem;">VERY IMPORTANT PERSON.</span></p>
+                <p style="font-size: 0.9rem; text-align: left;"><b>Reason:</b> She is deeply cared for, highly appreciated, and unfortunately has someone who worries about her way too much.</p>
+                <div style="text-align: left; font-size: 0.8rem; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 10px;">
+                    <b>Side effects include:</b>
+                    <ul style="margin: 5px 0; padding-left: 20px;">
+                        <li>random 'you okay?'</li>
+                        <li>unnecessary motivation</li>
+                        <li>checking whether you've eaten</li>
+                        <li>telling you not to overthink</li>
+                        <li>approximately 4000 unnecessary messages</li>
+                    </ul>
+                </div>
+                <p>Congratulations. You have been assigned the <b>Swastik Support Department.</b></p>
+                <div style="display: flex; justify-content: space-around; font-size: 0.7rem; font-weight: bold;">
+                    <span>24/7 SERVICE</span>
+                    <span>0% PROFESSIONALISM</span>
+                    <span>100% CONCERN</span>
+                </div>
+                <button class="btn" onclick="goToScreen('screen-joke')">Continue the pain →</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: FINAL -->
+        <div id="screen-final" class="screen">
+            <h1 style="font-size: 3rem;">YOU SURVIVED.</h1>
+            <div class="glass-card">
+                <p>15 jokes.</p>
+                <p>15 crimes against science.</p>
+                <p>approximately 0 successful flirting attempts.</p>
+                <h2 style="margin: 30px 0;">BUT...</h2>
+                <div id="final-serious" style="display:none;">
+                    <p>One thing was actually serious.</p>
+                    <h2 style="color: var(--hot-pink);">You matter.</h2>
+                    <p>You are deeply cared for.</p>
+                    <p>And yes, you are ridiculously important to your twin.</p>
+                    <p class="micro-text">okay enough emotional damage.</p>
+                    <h2 style="font-size: 2rem;">GET OUT OF HERE 😭</h2>
+                    <button class="btn" onclick="location.reload()">REPLAY THE NONSENSE</button>
+                </div>
+                <button class="btn" id="reveal-final-btn" onclick="revealFinal()">Reveal Truth</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const jokes = [
+            { q: "what is a mathematician’s favorite place to flirt?", a: "the geometry class", f: "I’m calculating the angle at which you might fall for me" },
+            { q: "what do you call a romantic mathematician?", a: "a lover of variables", f: "I’m trying to find the value of X but apparently X is how much you like me" },
+            { q: "what is a chemist’s favorite type of attraction?", a: "chemical", f: "I’m currently checking if the chemistry between us is scientifically measurable" },
+            { q: "what did the electron say to the proton?", a: "you’re positively attractive", f: "I’m calculating the chances of you finding me positively attractive" },
+            { q: "what is a programmer’s favorite relationship status?", a: "linked", f: "I’m checking if we can establish a connection" },
+            { q: "what is a physicist’s favorite type of attraction?", a: "gravity", f: "I’m calculating how strongly I’m being pulled towards you" },
+            { q: "what did the geometry student say to their crush?", a: "you’re my type", f: "I’m calculating whether I’m your type too" },
+            { q: "what is a statistician’s favorite kind of relationship?", a: "a significant one", f: "I’m calculating whether we’re statistically significant" },
+            { q: "what did the calculator say to its crush?", a: "you add up to me", f: "I’m calculating how badly I’m falling for you" },
+            { q: "what is a physicist’s favorite unit of love?", a: "Newton", f: "I’m calculating the force with which you’re pulling me in" },
+            { q: "what did one line say to another line?", a: "we have chemistry", f: "I’m checking whether our lines should intersect" },
+            { q: "what is a mathematician’s favorite kind of problem?", a: "a problem with two unknowns", f: "I’m trying to solve you + me" },
+            { q: "what is a biologist’s favorite type of cell?", a: "a cell mate", f: "I’m wondering if you could be mine" },
+            { q: "what did the graph say to the point?", a: "you complete my curve", f: "I’m calculating whether we belong on the same graph" },
+            { q: "what is a mathematician’s favorite type of tree?", a: "geomtree", f: "I’m calculating the chances you like me back 😭" }
+        ];
+
+        let currentJoke = 0;
+        let moonClicks = 0;
+        const sarcasms = [
+            "NASA was not consulted", "CBSE has denied involvement", "mathematics has filed a complaint",
+            "this joke is not academically valid", "Swastik's flirting laboratory", "romantically suspicious",
+            "professional nonsense department", "this could have been an Instagram DM", "Swastik chose violence"
+        ];
+
+        const notifs = [
+            "🚨 FLIRTING DETECTED", "🚨 MATHEMATICS HAS BEEN ABUSED", "🚨 NISHA HAS BEEN TARGETED",
+            "🚨 ZERO ACADEMIC VALUE", "🚨 SWASTIK IS GETTING CONFIDENT", "🚨 CBSE HAS DISOWNED THIS",
+            "🚨 TWIN MODE ACTIVATED 💗"
+        ];
+
+        // Background setup
+        const bg = document.getElementById('bg-decorations');
+        const symbols = ['💗', '✨', 'π', '∞', 'H₂O', '★', '📐', '🧬'];
+        for (let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.className = 'floating';
+            span.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            span.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(span);
+        }
+
+        function showNotification() {
+            const container = document.getElementById('notification-container');
+            const n = document.createElement('div');
+            n.className = 'notif';
+            n.innerText = notifs[Math.floor(Math.random() * notifs.length)];
+            container.appendChild(n);
+            setTimeout(() => n.remove(), 3000);
+        }
+
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            if (screenId === 'screen-loading') {
+                let p = 0;
+                const bar = document.getElementById('load-progress');
+                const text = document.getElementById('load-percent');
+                const interval = setInterval(() => {
+                    p += Math.floor(Math.random() * 15);
+                    if (p >= 100) {
+                        p = 100;
+                        clearInterval(interval);
+                        setTimeout(() => goToScreen('screen-intro'), 500);
+                    }
+                    bar.style.width = p + '%';
+                    text.innerText = p + '%';
+                }, 200);
+            }
+
+            if (screenId === 'screen-joke') {
+                updateJoke();
+            }
+        }
+
+        function updateJoke() {
+            const joke = jokes[currentJoke];
+            document.getElementById('joke-num').innerText = (currentJoke + 1).toString().padStart(2, '0');
+            document.getElementById('joke-progress').innerText = `SWASTIK'S SCIENTIFIC NONSENSE ${(currentJoke + 1).toString().padStart(2, '0')} / 15`;
+            document.getElementById('joke-question').innerText = joke.q;
+            document.getElementById('joke-answer').innerText = joke.a;
+            document.getElementById('joke-final').innerText = joke.f;
+            
+            document.getElementById('answer-area').style.display = 'none';
+            document.getElementById('reveal-btn').style.display = 'block';
+            document.getElementById('joke-controls').style.display = 'none';
+            document.getElementById('joke-footer-sarcasm').innerText = sarcasms[Math.floor(Math.random() * sarcasms.length)];
+
+            if (Math.random() > 0.7) showNotification();
+        }
+
+        function revealAnswer() {
+            document.getElementById('joke-card').style.animation = 'none';
+            void document.getElementById('joke-card').offsetWidth;
+            document.getElementById('joke-card').style.animation = 'float 0.3s ease-in-out';
+            
+            document.getElementById('reveal-btn').style.display = 'none';
+            document.getElementById('answer-area').style.display = 'block';
+            document.getElementById('joke-controls').style.display = 'flex';
+        }
+
+        function nextJoke() {
+            if (currentJoke === 7) {
+                currentJoke++; // move index so "back" works
+                goToScreen('screen-support');
+            } else if (currentJoke < jokes.length - 1) {
+                currentJoke++;
+                updateJoke();
+            } else {
+                goToScreen('screen-final');
+            }
+        }
+
+        function prevJoke() {
+            if (currentJoke > 0) {
+                currentJoke--;
+                updateJoke();
+            }
+        }
+
+        function surpriseMe() {
+            let next;
+            do {
+                next = Math.floor(Math.random() * jokes.length);
+            } while (next === currentJoke);
+            currentJoke = next;
+            updateJoke();
+        }
+
+        function revealFinal() {
+            document.getElementById('reveal-final-btn').style.display = 'none';
+            document.getElementById('final-serious').style.display = 'block';
+        }
+
+        // Easter Egg
+        document.getElementById('moon').addEventListener('click', () => {
+            moonClicks++;
+            if (moonClicks === 5) alert("okay twin 😭");
+            if (moonClicks === 10) alert("WHY ARE YOU CLICKING THE MOON?");
+            if (moonClicks === 15) alert("you have officially wasted more time here than Swastik spent making this website.");
+        });
+    </script>
+</body>
+</html>
